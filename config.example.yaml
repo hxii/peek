@@ -1,0 +1,50 @@
+peek:
+  interval: 30
+  timeout: 5
+
+groups:
+  - id: servers
+    name: Servers
+    icon: 💻
+  - id: network
+    name: Network
+    icon: 📡
+  - id: external
+    name: External
+    icon: 🌐
+
+targets:
+  - name: Router
+    host: 192.168.1.1
+    type: ping
+    icon: 📡
+    group: network
+
+  - name: Home Assistant
+    host: 192.168.1.100
+    type: tcp
+    port: 8123
+    icon: 🏠
+    group: servers
+
+  - name: Pi-hole
+    host: 192.168.1.50
+    type: http
+    url: http://192.168.1.50/admin/
+    method: GET
+    icon: 🛡️
+    group: servers
+
+  - name: Cloudflare DNS
+    host: 1.1.1.1
+    type: dns
+    resolve: google.com
+    icon: 🔍
+
+  - name: GitHub
+    host: github.com
+    type: http
+    url: https://github.com
+    method: GET
+    icon: 🐙
+    group: external

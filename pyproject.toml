@@ -1,0 +1,15 @@
+[project]
+name = "peek"
+version = "0.1.0"
+description = "Terminal-based network monitoring dashboard"
+readme = "README.md"
+authors = [{ name = "hxii", email = "hxii@0xff.nu" }]
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0", "textual>=0.90.0"]
+
+[project.scripts]
+peek = "peek.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.1,<0.12.0"]
+build-backend = "uv_build"
