@@ -122,7 +122,10 @@ class DetailsScreen(ModalScreen):
             ts = h.timestamp.strftime("%Y-%m-%d %H:%M:%S")
             lat = f"{h.latency_ms:.0f}ms" if h.latency_ms else "-"
             err = h.error or ""
-            history_text += f"{ts}  {h.status.upper():<8}  {lat:<10}  {err}\n"
+            color = "green" if h.status == "up" else "red"
+            history_text += (
+                f"[{color}]{ts}  {h.status.upper():<8}  {lat:<10}  {err}[/{color}]\n"
+            )
         self.query_one("#details_history", Static).update(history_text or "No history")
 
     def action_close(self) -> None:
@@ -391,9 +394,16 @@ class PeekApp(App):
                 uptime = "100.0%"
 
             status_value = status.status.value.upper() if status else "UNKNOWN"
+            if status and status.status == Status.UP:
+                color = "green"
+            elif status and status.status == Status.DOWN:
+                color = "red"
+            else:
+                color = "grey"
+            status_display = f"[{color}]{status_icon} {status_value}[/{color}]"
 
             table.add_row(
-                f"{status_icon} {status_value}",
+                status_display,
                 name,
                 group,
                 latency,
