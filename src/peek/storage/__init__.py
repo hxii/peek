@@ -127,7 +127,7 @@ class Storage:
 
         if row and row["total"] > 0:
             return (row["up_count"] / row["total"]) * 100
-        return 100.0
+        return 0.0
 
     def get_uptime_periods(self, target_id: str) -> UptimePeriods:
         uptime_24h = self.get_uptime(target_id, hours=24)
