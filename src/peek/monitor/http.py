@@ -8,12 +8,15 @@ from peek.models import Target, CheckResult
 
 class HTTPMonitor(Monitor):
     async def check(self, target: Target, timeout: int) -> CheckResult:
-        if not target.url:
-            return CheckResult(success=False, error="URL required for HTTP check")
+        url = target.url or f"http://{target.host}"
+        if not url:
+            return CheckResult(
+                success=False, error="URL or host required for HTTP check"
+            )
 
         start_time = time.time()
         try:
-            req = urllib.request.Request(target.url, method=target.method or "HEAD")
+            req = urllib.request.Request(url, method=target.method or "HEAD")
 
             def do_request() -> tuple[int, str | None]:
                 try:
